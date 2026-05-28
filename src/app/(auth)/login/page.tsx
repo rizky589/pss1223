@@ -1,6 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
+import { ArrowLeft } from "lucide-react";
 import { AuthForm } from "@/components/forms/auth-form";
 
 export default function LoginPage() {
@@ -8,6 +10,13 @@ export default function LoginPage() {
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#121921] px-6 py-10">
+      <Link
+        href="/"
+        className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-bold text-white/75 backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-fuchsia-300/60 hover:bg-white/15 hover:text-white"
+      >
+        <ArrowLeft size={16} />
+        Beranda
+      </Link>
       <div className="flex w-full max-w-5xl flex-col items-center justify-center gap-14 lg:flex-row">
         <Lamp on={lampOn} onPull={() => setLampOn((value) => !value)} />
 

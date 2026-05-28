@@ -13,7 +13,25 @@ export default async function AdminFeedback() {
     <div>
       <h1 className="mb-5 text-3xl font-black text-primary">Feedback</h1>
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        {((data ?? []) as Feedback[]).map((item) => <Card key={item.id} className="card-hover"><div className="mb-3 flex justify-between gap-3"><div><h2 className="font-black text-primary">{item.nama}</h2><p className="text-sm text-slate-500">{item.instansi} - {formatDate(item.created_at)}</p></div><DeleteButton endpoint={`/api/feedback/${item.id}`} label="" /></div><div className="mb-3 flex text-orange-400">{Array.from({ length: item.rating }, (_, i) => <Star key={i} size={16} fill="currentColor" />)}</div><p className="text-sm leading-6 text-slate-700">{item.pesan}</p></Card>)}
+        {((data ?? []) as Feedback[]).map((item) => (
+          <Card key={item.id} className="card-hover">
+            <div className="mb-3 flex items-start justify-between gap-3">
+              <div className="min-w-0">
+                <h2 className="truncate font-black text-primary">{item.nama}</h2>
+                <p className="text-sm text-slate-500">
+                  {item.instansi} - {formatDate(item.created_at)}
+                </p>
+              </div>
+              <DeleteButton endpoint={`/api/feedback/${item.id}`} label="" />
+            </div>
+            <div className="mb-3 flex text-orange-400">
+              {Array.from({ length: item.rating }, (_, i) => (
+                <Star key={i} size={16} fill="currentColor" />
+              ))}
+            </div>
+            <p className="text-sm leading-6 text-slate-700">{item.pesan}</p>
+          </Card>
+        ))}
       </div>
     </div>
   );

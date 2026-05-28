@@ -24,7 +24,7 @@ export default async function AdminKegiatan() {
         </Button>
       </div>
 
-      <Card className="admin-card-highlight border-white/70 bg-white/75 shadow-xl shadow-slate-950/5">
+      <Card className="admin-card-highlight">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
@@ -37,7 +37,7 @@ export default async function AdminKegiatan() {
             </thead>
             <tbody>
               {items.map((item) => (
-                <tr key={item.id} className="border-b border-slate-100 transition hover:border-accent-blue/40 hover:bg-white/70">
+                <tr key={item.id} className="border-b border-slate-100/80 transition hover:border-accent-orange/40 hover:bg-orange-50/55">
                   <td className="py-4 pr-4 font-bold text-primary">{item.judul}</td>
                   <td className="px-4 py-4 text-slate-600">{item.kabupaten}</td>
                   <td className="px-4 py-4 text-slate-600">{formatDate(item.tanggal)}</td>

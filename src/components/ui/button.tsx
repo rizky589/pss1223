@@ -10,8 +10,8 @@ const buttonVariants = cva(
       variant: {
         default: "bg-primary text-white shadow-soft hover:bg-[#102a55]",
         accent: "bg-accent-orange text-white shadow-soft hover:bg-[#f06d0d]",
-        outline: "border border-slate-200 bg-white/70 text-primary hover:border-accent-blue",
-        ghost: "text-primary hover:bg-white/70",
+        outline: "border border-white/70 bg-white/65 text-primary shadow-sm shadow-slate-950/5 backdrop-blur-xl hover:border-accent-orange/70 hover:bg-orange-50/80 hover:text-accent-orange",
+        ghost: "text-primary hover:bg-orange-50/80 hover:text-accent-orange",
         destructive: "bg-red-600 text-white hover:bg-red-700"
       },
       size: {

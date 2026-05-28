@@ -17,8 +17,26 @@ export async function proxy(request: NextRequest) {
       }
     }
   );
-  await supabase.auth.getUser();
+
+  const { error } = await supabase.auth.getUser();
+  if (error && isInvalidRefreshTokenError(error.message)) {
+    request.cookies.getAll().forEach((cookie) => {
+      if (isSupabaseAuthCookie(cookie.name)) {
+        request.cookies.delete(cookie.name);
+        response.cookies.set(cookie.name, "", { maxAge: 0, path: "/" });
+      }
+    });
+  }
+
   return response;
+}
+
+function isInvalidRefreshTokenError(message: string) {
+  return message.toLowerCase().includes("invalid refresh token");
+}
+
+function isSupabaseAuthCookie(name: string) {
+  return /^sb-.+-auth-token(?:\.\d+)?$/.test(name) || /^sb-.+-code-verifier$/.test(name);
 }
 
 export const config = {

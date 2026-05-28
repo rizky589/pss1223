@@ -94,8 +94,8 @@ export function HomePageClient({ kegiatan }: HomePageClientProps) {
   };
 
   return (
-    <main className="bg-[#f4f8f9]">
-      <section className="relative min-h-[calc(100vh-4rem)] overflow-hidden bg-[#fbfdfd] px-4 pb-10 pt-14 md:pt-20">
+    <main className="bg-[linear-gradient(135deg,#f8fbff_0%,#eef5ff_46%,#fff7ed_100%)]">
+      <section className="relative overflow-hidden bg-transparent px-4 pb-10 pt-5 sm:pt-8 md:pt-12 lg:min-h-[calc(100vh-4rem)] lg:pt-14 xl:pt-16">
         <CloudLayer />
         <button
           type="button"
@@ -114,21 +114,23 @@ export function HomePageClient({ kegiatan }: HomePageClientProps) {
           <ChevronRight size={26} />
         </button>
 
-        <div className="relative z-10 mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr_1.05fr] lg:items-center">
+        <div className="relative z-10 mx-auto grid max-w-7xl gap-4 sm:gap-6 md:gap-8 lg:grid-cols-[1fr_1.05fr] lg:items-center xl:gap-10 2xl:gap-12">
           <Reveal>
-            <h1 className="typewriter-title mt-5 max-w-4xl text-4xl font-black leading-tight text-primary md:text-6xl">
+            <h1 className="typewriter-title mt-0 max-w-4xl text-[2rem] font-black leading-[1.12] text-primary sm:text-4xl md:text-[2.75rem] lg:text-5xl xl:text-6xl 2xl:max-w-5xl 2xl:text-7xl">
               {typedTitle}
             </h1>
-            <p className="mt-6 max-w-2xl text-base leading-8 text-slate-600 md:text-lg">{slide.description}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button asChild className="bg-[#ffbd20] text-primary hover:bg-[#f4ad00]" size="lg">
+            <p className="mt-4 max-w-2xl text-base leading-7 text-slate-600 sm:leading-8 md:text-lg lg:max-w-xl xl:max-w-2xl">
+              {slide.description}
+            </p>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Button asChild className="w-full rounded-full bg-[#ffbd20] text-primary hover:bg-[#f4ad00] sm:w-auto" size="lg">
                 <Link href="/permintaan-pembinaan">Ajukan Pembinaan <ArrowRight size={18} /></Link>
               </Button>
-              <Button asChild variant="outline" size="lg">
+              <Button asChild variant="outline" size="lg" className="w-full rounded-full sm:w-auto">
                 <Link href="/kegiatan">Lihat Kegiatan</Link>
               </Button>
             </div>
-            <div className="mt-20 flex items-center gap-3 text-sm font-black text-primary">
+            <div className="mt-10 flex items-center gap-3 text-sm font-black text-primary sm:mt-12 lg:mt-16">
               <span>{String(activeSlide + 1).padStart(2, "0")}</span>
               <span className="h-1 w-20 rounded-full bg-primary" />
               <span className="text-slate-400">{String(slides.length).padStart(2, "0")}</span>
@@ -143,7 +145,7 @@ export function HomePageClient({ kegiatan }: HomePageClientProps) {
         </div>
       </section>
 
-      <section className="bg-[#eef4f3] px-4 py-12">
+      <section className="border-t border-white/60 bg-white/35 px-4 py-12 backdrop-blur-sm">
         <div className="mx-auto max-w-7xl">
           <div className="mb-7 flex items-start justify-between gap-4">
             <h2 className="text-3xl font-semibold leading-tight text-slate-950 md:text-4xl">Kegiatan Terbaru</h2>
@@ -276,13 +278,13 @@ function HeroIllustration({ variant }: { variant: number }) {
 
 function LottieHero({ src, fallback }: { src: string; fallback: React.ReactNode }) {
   return (
-    <div className="relative mx-auto min-h-[430px] w-full max-w-[620px] overflow-hidden">
+    <div className="relative -mt-3 mx-auto min-h-[240px] w-full max-w-[620px] overflow-hidden sm:-mt-5 sm:min-h-[300px] md:-mt-6 md:min-h-[360px] lg:-mt-8 lg:min-h-[410px] xl:-mt-10 xl:min-h-[450px]">
       <span className="cloud cloud-b" />
       <span className="cloud cloud-d" />
       <UploadedLottieAnimation
         src={src}
         fallback={fallback}
-        className="absolute left-1/2 top-1/2 h-[360px] w-[480px] max-w-full -translate-x-1/2 -translate-y-1/2"
+        className="absolute left-1/2 top-[45%] h-[230px] w-[310px] max-w-full -translate-x-1/2 -translate-y-1/2 sm:h-[290px] sm:w-[390px] md:h-[330px] md:w-[450px] lg:h-[350px] lg:w-[470px] xl:h-[390px] xl:w-[530px]"
       />
     </div>
   );
